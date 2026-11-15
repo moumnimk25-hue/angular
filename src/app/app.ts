@@ -1,12 +1,31 @@
-import { Component, signal } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Header } from './header/header';
+import { TaskList } from './task-list/task-list';
+
+import {
+  UpperCasePipe,
+  LowerCasePipe,
+  DatePipe,
+  CurrencyPipe
+} from '@angular/common';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    Header,
+    TaskList,
+    UpperCasePipe,
+    LowerCasePipe,
+    DatePipe,
+    CurrencyPipe
+  ],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('taskflow');
+  today = new Date();
 }
