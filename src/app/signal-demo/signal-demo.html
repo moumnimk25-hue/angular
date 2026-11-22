@@ -1,0 +1,25 @@
+
+<h1>Exercice Angular - Signals</h1>
+
+<p>Nombre total de tâches : {{ count() }}</p>
+
+<p>Tâches non terminées : {{ pendingTasks() }}</p>
+
+<input type="text"
+       [(ngModel)]="newTask"
+       placeholder="Nouvelle tâche" />
+
+<button (click)="addTask()">Ajouter</button>
+
+<h2>Liste des tâches</h2>
+
+@if (tasks().length === 0) {
+<p>Aucune tâche disponible.</p>
+} @else {
+  @for (task of tasks(); track task.id) {
+<app-task-card [task]="task"
+               (completed)="onCompleted($event)" />
+  }
+}
+
+<button (click)="clear()">Vider la liste</button>
