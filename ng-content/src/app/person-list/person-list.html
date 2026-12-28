@@ -1,0 +1,15 @@
+<h1>Liste des personnes</h1>
+
+@for (person of persons(); track person.id) {
+
+<app-person>
+
+  <p>{{ person.age }}</p>
+
+  <span person-name>{{ person.name }}</span>
+
+  <p>{{ person.email }}</p>
+
+</app-person>
+
+}
