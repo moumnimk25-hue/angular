@@ -1,39 +1,83 @@
 <header class="navbar">
+
   <a class="logo" routerLink="/">
+
     NOVA<span>.</span>
+
     <small>DIGITAL WORKSPACE</small>
+
   </a>
 
   <nav>
+
     <a routerLink="/"
        routerLinkActive="active"
        [routerLinkActiveOptions]="{ exact: true }">
+
       Accueil
+
     </a>
 
-    <a routerLink="/taskflow" routerLinkActive="active">
+    <a routerLink="/taskflow"
+       routerLinkActive="active">
+
       TaskFlow
+
     </a>
 
-    <a routerLink="/techstore" routerLinkActive="active">
+    <a routerLink="/techstore"
+       routerLinkActive="active">
+
       TechStore
+
     </a>
 
-    <a routerLink="/personnes" routerLinkActive="active">
+    <a routerLink="/personnes"
+       routerLinkActive="active">
+
       Annuaire
+
     </a>
+
+    <a routerLink="/api"
+       routerLinkActive="active">
+
+      API Explorer
+
+    </a>
+
   </nav>
 
   <a class="cart-button" routerLink="/commande">
-    Mon panier ({{ panier.nombreArticles() }}) ↗
+
+    Mon panier ↗
+
   </a>
+
 </header>
 
 <main>
+
   <router-outlet></router-outlet>
+
 </main>
 
 <footer>
-  <strong>NOVA.</strong>
-  <span>Projet Angular — Digital Workspace</span>
+
+  <div class="footer-logo">
+
+    NOVA<span>.</span>
+
+    <small>DIGITAL WORKSPACE</small>
+
+  </div>
+
+  <p>
+    Projet pédagogique Angular
+  </p>
+
+  <span class="footer-text">
+    CREATE. ORGANIZE. EXPLORE.
+  </span>
+
 </footer>

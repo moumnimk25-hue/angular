@@ -1,125 +1,151 @@
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  gap: 60px;
-  padding: 65px 6%;
+  gap: 65px;
+  padding: 80px 5.5%;
 }
 
 .eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
   color: #8c796a;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 500;
 }
 
-h1 {
+.hero h1 {
   font-family: Georgia, serif;
-  font-size: clamp(38px, 5vw, 76px);
+  font-size: clamp(40px, 5vw, 82px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -2px;
-  margin: 25px 0;
+  color: #222520;
+  margin: 35px 0;
 }
 
-  h1 em {
-    color: #b76e50;
-  }
+em {
+  color: #b76e50;
+  font-weight: 400;
+}
 
-.hero p {
+.hero-content p {
   color: #777970;
-  line-height: 1.8;
-  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 520px;
   margin-bottom: 35px;
 }
 
-.primary {
+.primary-button {
   display: inline-block;
+  text-decoration: none;
   background: #222520;
   color: white;
-  padding: 17px 25px;
-  border-radius: 30px;
-  text-decoration: none;
+  padding: 20px 30px;
+  border-radius: 40px;
+  font-size: 15px;
+  transition: 0.3s;
 }
 
-.art {
+  .primary-button:hover {
+    background: #b76e50;
+  }
+
+.hero-art {
   position: relative;
+  height: 480px;
   background: #e7dfd0;
-  min-height: 380px;
+  border-radius: 45% 45% 15px 15px;
   overflow: hidden;
-  border-radius: 180px 180px 12px 12px;
 }
 
 .circle {
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 40%;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: #b76e50;
-  top: 55px;
+  top: 15%;
   left: 15%;
 }
 
 .arch {
   position: absolute;
-  width: 45%;
+  width: 46%;
   height: 75%;
-  background: #343d32;
-  border-radius: 150px 150px 0 0;
-  bottom: 0;
   right: 12%;
+  bottom: 0;
+  background: #343d32;
+  border-radius: 50% 50% 0 0;
 }
 
-.art-label {
+.art-number {
   position: absolute;
-  top: 35px;
+  top: 10%;
   right: 15%;
   font-size: 12px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
+  z-index: 1;
 }
 
-.art > span {
+.art-caption {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #fff;
+  bottom: 25px;
+  left: 25px;
   background: #343d32;
-  padding: 8px;
+  color: white;
+  padding: 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  z-index: 1;
 }
 
 .modules {
-  padding: 45px 6% 80px;
+  padding: 65px 5.5% 80px;
   border-top: 1px solid #dedbd3;
 }
 
-h2 {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  font-weight: 400;
+.section-header {
+  margin-bottom: 40px;
 }
+
+  .section-header h2,
+  .about h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 400;
+    color: #222520;
+    margin: 20px 0;
+  }
+
+  .section-header p,
+  .about p {
+    color: #777970;
+    line-height: 1.8;
+  }
 
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
 }
 
 .module {
   position: relative;
-  padding: 30px;
-  border: 1px solid #dedbd3;
+  display: block;
   background: #fffdf9;
-  border-radius: 6px;
-  text-decoration: none;
+  border: 1px solid #dedbd3;
+  border-radius: 8px;
+  padding: 35px;
   color: #222520;
+  text-decoration: none;
   transition: 0.3s;
 }
 
   .module:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 35px #0000000c;
+    transform: translateY(-5px);
+    border-color: #b76e50;
+    box-shadow: 0 15px 30px #0000000c;
   }
 
 .number {
@@ -129,31 +155,85 @@ h2 {
 }
 
 .symbol {
-  font-size: 45px;
+  font-size: 50px;
   color: #b76e50;
-  margin-top: 20px;
+  margin: 25px 0;
 }
 
 .module h3 {
-  font-size: 25px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
   margin: 15px 0;
 }
 
 .module p {
+  font-size: 14px;
   color: #777970;
-  line-height: 1.6;
+  line-height: 1.8;
+  max-width: 350px;
 }
 
 .arrow {
   position: absolute;
-  top: 65px;
-  right: 25px;
-  font-size: 25px;
+  right: 30px;
+  top: 35px;
+  font-size: 24px;
 }
 
-@media (max-width: 800px) {
-  .hero,
+.api-module {
+  background: #343d32;
+  color: white;
+  border-color: #343d32;
+}
+
+  .api-module p,
+  .api-module .number {
+    color: #d1d8cc;
+  }
+
+  .api-module .symbol {
+    color: #e7dfd0;
+  }
+
+.about {
+  background: #e7dfd0;
+  padding: 65px 5.5%;
+}
+
+  .about p {
+    max-width: 750px;
+  }
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-art {
+    height: 400px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    padding: 45px 5%;
+  }
+
+  .hero-art {
+    height: 320px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
   .module-grid {
     grid-template-columns: 1fr;
+  }
+
+  .module {
+    padding: 25px;
   }
 }

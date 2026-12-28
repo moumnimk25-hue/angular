@@ -1,0 +1,183 @@
+<section class="explorer">
+
+  <header class="page-header">
+
+    <span class="eyebrow">
+      05 / HTTPCLIENT & API REST
+    </span>
+
+    <h1>
+      Explorez les <em>données.</em>
+    </h1>
+
+    <p>
+      Découvrez une collection de produits récupérés
+      dynamiquement depuis une API externe.
+    </p>
+
+  </header>
+
+  <div class="api-banner">
+
+    <div>
+
+      <span class="api-label">
+        SOURCE DES DONNÉES
+      </span>
+
+      <h2>DummyJSON API</h2>
+
+      <p>
+        GET https://dummyjson.com/products?limit=12
+      </p>
+
+    </div>
+
+    <button (click)="chargerProduits()"
+            [disabled]="loading()">
+
+      {{ loading() ? 'Chargement...' : 'Actualiser ↻' }}
+
+    </button>
+
+  </div>
+
+  @if (loading()) {
+
+  <div class="message">
+
+    <div class="loader"></div>
+
+    <h2>Chargement des produits...</h2>
+
+    <p>
+      Récupération des données depuis l'API.
+    </p>
+
+  </div>
+
+  } @else if (error()) {
+
+  <div class="message error">
+
+    <h2>Une erreur est survenue.</h2>
+
+    <p>{{ error() }}</p>
+
+    <button (click)="chargerProduits()">
+      Réessayer
+    </button>
+
+  </div>
+
+  } @else {
+
+  <div class="toolbar">
+
+    <div>
+
+      <h2>Collection API</h2>
+
+      <p>
+        {{ count() }} produits récupérés depuis le serveur.
+      </p>
+
+    </div>
+
+    <input type="text"
+           [ngModel]="query()"
+           (ngModelChange)="query.set($event)"
+           placeholder="Rechercher un produit..."
+           aria-label="Rechercher un produit" />
+
+  </div>
+
+  <p class="results">
+    {{ produitsFiltres().length }} résultat(s)
+  </p>
+
+  <div class="products">
+
+    @for (produit of produitsFiltres(); track produit.id) {
+
+    <article class="product-card">
+
+      <div class="image-container">
+
+        <span class="category">
+          {{ produit.category | titlecase }}
+        </span>
+
+        <img [src]="produit.thumbnail"
+             [alt]="produit.title" />
+
+      </div>
+
+      <div class="product-details">
+
+        <div class="rating">
+          ★ {{ produit.rating }} / 5
+        </div>
+
+        <h3>{{ produit.title }}</h3>
+
+        <p class="description">
+          {{ produit.description }}
+        </p>
+
+        <div class="product-bottom">
+
+          <strong>
+            {{ produit.price | currency:'USD' }}
+          </strong>
+
+          @if (produit.stock > 0) {
+
+          <span class="available">
+            En stock : {{ produit.stock }}
+          </span>
+
+          } @else {
+
+          <span class="unavailable">
+            Épuisé
+          </span>
+
+          }
+
+        </div>
+
+      </div>
+
+    </article>
+
+    } @empty {
+
+    <div class="message">
+      Aucun produit trouvé.
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+  <div class="technical">
+
+    <span>ANGULAR / HTTPCLIENT</span>
+
+    <h2>
+      Des données réelles, une interface dynamique.
+    </h2>
+
+    <p>
+      Cette page utilise le service HttpClient
+      pour envoyer une requête GET à une API REST,
+      récupérer les données JSON et les afficher
+      dynamiquement dans une application Angular.
+    </p>
+
+  </div>
+
+</section>

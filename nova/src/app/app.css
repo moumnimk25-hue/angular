@@ -1,80 +1,150 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  padding: 24px 6%;
-  background: #faf8f3;
+  padding: 35px 5.5%;
+  background: #f8f7f2;
   border-bottom: 1px solid #dedbd3;
 }
 
-.logo {
-  font-size: 30px;
+.logo,
+.footer-logo {
+  text-decoration: none;
+  color: #222520;
+  font-size: 36px;
   font-weight: 900;
   letter-spacing: -2px;
-  color: #222520;
-  text-decoration: none;
+  line-height: 1;
 }
 
-  .logo span {
+  .logo span,
+  .footer-logo span {
     color: #b76e50;
   }
 
-  .logo small {
+  .logo small,
+  .footer-logo small {
     display: block;
-    font-size: 8px;
-    letter-spacing: 2px;
-    font-weight: 600;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-top: 8px;
   }
 
 nav {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
 }
 
   nav a {
     color: #777970;
     text-decoration: none;
-    font-size: 14px;
-    padding: 10px 0;
-    transition: 0.2s;
+    font-size: 15px;
+    position: relative;
+    padding: 12px 0;
+    transition: 0.3s;
   }
 
     nav a:hover,
     nav a.active {
       color: #222520;
-      border-bottom: 2px solid #b76e50;
     }
 
+      nav a.active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #b76e50;
+      }
+
 .cart-button {
+  text-decoration: none;
   background: #222520;
   color: white;
-  text-decoration: none;
-  padding: 13px 22px;
-  border-radius: 30px;
-  font-size: 13px;
+  padding: 17px 26px;
+  border-radius: 40px;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: 0.3s;
 }
 
+  .cart-button:hover {
+    background: #b76e50;
+  }
+
 main {
-  min-height: 80vh;
+  flex: 1;
 }
 
 footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 30px 6%;
+  gap: 25px;
+  background: #e7dfd0;
+  padding: 35px 5.5%;
   border-top: 1px solid #dedbd3;
-  color: #777970;
-  font-size: 13px;
 }
 
-@media (max-width: 750px) {
+  footer p {
+    color: #55594f;
+    font-size: 13px;
+  }
+
+.footer-text {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777970;
+}
+
+@media (max-width: 1000px) {
   .navbar {
     flex-wrap: wrap;
   }
 
   nav {
-    flex-wrap: wrap;
-    gap: 15px;
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 20px 5%;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+    nav a {
+      font-size: 13px;
+    }
+
+  .logo {
+    font-size: 30px;
+  }
+
+  .cart-button {
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
   }
 }

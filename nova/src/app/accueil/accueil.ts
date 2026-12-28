@@ -7,4 +7,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './accueil.html',
   styleUrl: './accueil.css'
 })
-export class Accueil { }
+export class Accueil {
+
+}
