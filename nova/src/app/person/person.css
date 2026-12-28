@@ -1,0 +1,41 @@
+.person-card {
+  background: #fffdf9;
+  border: 1px solid #dedbd3;
+  border-radius: 8px;
+  padding: 35px 25px;
+  text-align: center;
+  height: 100%;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #e7dfd0;
+  color: #343d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+
+.name {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.role {
+  color: #b76e50;
+  font-size: 13px;
+}
+
+.description {
+  color: #777970;
+  font-size: 14px;
+  line-height: 1.7;
+  border-top: 1px solid #dedbd3;
+  margin-top: 20px;
+  padding-top: 15px;
+}

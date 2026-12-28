@@ -1,0 +1,39 @@
+<header class="navbar">
+  <a class="logo" routerLink="/">
+    NOVA<span>.</span>
+    <small>DIGITAL WORKSPACE</small>
+  </a>
+
+  <nav>
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Accueil
+    </a>
+
+    <a routerLink="/taskflow" routerLinkActive="active">
+      TaskFlow
+    </a>
+
+    <a routerLink="/techstore" routerLinkActive="active">
+      TechStore
+    </a>
+
+    <a routerLink="/personnes" routerLinkActive="active">
+      Annuaire
+    </a>
+  </nav>
+
+  <a class="cart-button" routerLink="/commande">
+    Mon panier ({{ panier.nombreArticles() }}) ↗
+  </a>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  <strong>NOVA.</strong>
+  <span>Projet Angular — Digital Workspace</span>
+</footer>

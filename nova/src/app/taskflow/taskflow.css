@@ -1,0 +1,165 @@
+.workspace {
+  padding: 50px 6% 80px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8c796a;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 60px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+  h1 em {
+    color: #b76e50;
+  }
+
+.page-header p {
+  color: #777970;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+  .header-actions button,
+  .clear {
+    border: 1px solid #dedbd3;
+    border-radius: 25px;
+    background: transparent;
+    padding: 10px 15px;
+    color: #55594f;
+    font-size: 12px;
+  }
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.stat {
+  background: #fffdf9;
+  border: 1px solid #dedbd3;
+  border-radius: 8px;
+  padding: 25px;
+}
+
+  .stat span {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .stat strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin: 15px 0;
+  }
+
+  .stat small {
+    color: #777970;
+  }
+
+.pending {
+  background: #eee5d7;
+}
+
+.finished {
+  background: #343d32;
+  color: white;
+}
+
+  .finished small {
+    color: #d1d8cc;
+  }
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+  .filters input,
+  .filters select {
+    padding: 13px;
+    border: 1px solid #dedbd3;
+    border-radius: 5px;
+    background: #fffdf9;
+    min-width: 0;
+  }
+
+  .filters input {
+    flex: 1;
+  }
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777970;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 20px;
+  border: 1px dashed #c8c4b9;
+  border-radius: 8px;
+  color: #777970;
+}
+
+@media (max-width: 850px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header,
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+}

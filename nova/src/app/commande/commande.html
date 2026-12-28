@@ -1,0 +1,270 @@
+<section class="checkout-page">
+
+  <span class="eyebrow">03 / FINALISER VOTRE ACHAT</span>
+
+  <h1>Votre commande<em>.</em></h1>
+
+  @if (confirmation()) {
+
+  <div class="success">
+
+    <div class="check">✓</div>
+
+    <h2>Merci {{ client() }} !</h2>
+
+    <p>Votre commande de démonstration est confirmée.</p>
+
+    <strong>
+      {{ montant() | currency:'MAD':'code':'1.0-0' }}
+    </strong>
+
+    <a routerLink="/techstore">
+      Retour à la boutique
+    </a>
+
+  </div>
+
+  } @else if (panier.nombreArticles() === 0) {
+
+  <div class="empty">
+
+    <h2>Votre panier est vide.</h2>
+
+    <p>Découvrez notre sélection de produits.</p>
+
+    <a routerLink="/techstore">
+      Explorer TechStore ↗
+    </a>
+
+  </div>
+
+  } @else {
+
+  <div class="checkout-layout">
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+
+      <span class="step">01 — IDENTITÉ</span>
+
+      <h2>Vos informations</h2>
+
+      <div class="fields">
+
+        <div class="field">
+
+          <label for="nom">Nom</label>
+
+          <input id="nom" formControlName="nom"
+                 placeholder="Votre nom" />
+
+          @if (form.controls.nom.touched &&
+          form.controls.nom.invalid) {
+          <small class="error">
+            Minimum 2 caractères.
+          </small>
+          }
+
+        </div>
+
+        <div class="field">
+
+          <label for="prenom">Prénom</label>
+
+          <input id="prenom" formControlName="prenom"
+                 placeholder="Votre prénom" />
+
+          @if (form.controls.prenom.touched &&
+          form.controls.prenom.invalid) {
+          <small class="error">
+            Minimum 2 caractères.
+          </small>
+          }
+
+        </div>
+
+        <div class="field">
+
+          <label for="email">Adresse email</label>
+
+          <input id="email" type="email"
+                 formControlName="email"
+                 placeholder="exemple@email.com" />
+
+          @if (form.controls.email.touched &&
+          form.controls.email.invalid) {
+          <small class="error">
+            Veuillez saisir un email valide.
+          </small>
+          }
+
+        </div>
+
+        <div class="field">
+
+          <label for="telephone">Téléphone</label>
+
+          <input id="telephone" type="tel"
+                 formControlName="telephone"
+                 placeholder="0612345678" />
+
+          @if (form.controls.telephone.touched &&
+          form.controls.telephone.invalid) {
+          <small class="error">
+            Saisissez un numéro marocain de 10 chiffres.
+          </small>
+          }
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <span class="step">02 — LIVRAISON</span>
+
+      <h2>Adresse de livraison</h2>
+
+      <div class="field">
+
+        <label for="ville">Ville</label>
+
+        <select id="ville" formControlName="ville">
+
+          <option value="">Sélectionner une ville</option>
+          <option value="Oujda">Oujda</option>
+          <option value="Rabat">Rabat</option>
+          <option value="Casablanca">Casablanca</option>
+          <option value="Fès">Fès</option>
+          <option value="Tanger">Tanger</option>
+          <option value="Marrakech">Marrakech</option>
+          <option value="Autre">Autre</option>
+
+        </select>
+
+        @if (form.controls.ville.touched &&
+        form.controls.ville.invalid) {
+        <small class="error">
+          Veuillez sélectionner une ville.
+        </small>
+        }
+
+      </div>
+
+      <div class="field">
+
+        <label for="adresse">Adresse complète</label>
+
+        <textarea id="adresse"
+                  formControlName="adresse"
+                  rows="3"
+                  placeholder="Rue, quartier, numéro...">
+          </textarea>
+
+        @if (form.controls.adresse.touched &&
+        form.controls.adresse.invalid) {
+        <small class="error">
+          Veuillez saisir une adresse valide.
+        </small>
+        }
+
+      </div>
+
+      <hr>
+
+      <span class="step">03 — PAIEMENT</span>
+
+      <h2>Mode de paiement</h2>
+
+      <label class="option">
+
+        <input type="radio"
+               formControlName="paiement"
+               value="livraison" />
+
+        Paiement à la livraison
+
+      </label>
+
+      <label class="option">
+
+        <input type="radio"
+               formControlName="paiement"
+               value="retrait" />
+
+        Paiement lors du retrait
+
+      </label>
+
+      <label class="conditions">
+
+        <input type="checkbox"
+               formControlName="conditions" />
+
+        Je confirme les informations saisies.
+
+      </label>
+
+      <button class="submit"
+              type="submit"
+              [disabled]="form.invalid ||
+                      panier.nombreArticles() === 0">
+
+        Confirmer ma commande ↗
+
+      </button>
+
+      @if (form.invalid) {
+      <p class="hint">
+        Veuillez compléter correctement tous les champs.
+      </p>
+      }
+
+    </form>
+
+    <aside class="summary">
+
+      <span class="step">RÉCAPITULATIF</span>
+
+      <h2>Votre sélection</h2>
+
+      @for (ligne of panier.lignes(); track ligne.produit.id) {
+
+      <div class="item">
+
+        <div>
+          <strong>{{ ligne.produit.nom }}</strong>
+          <p>Quantité : {{ ligne.quantite }}</p>
+        </div>
+
+        <span>
+          {{
+ ligne.produit.prix * ligne.quantite
+                 | currency:'MAD':'code':'1.0-0'
+          }}
+        </span>
+
+      </div>
+
+      }
+
+      <div class="total">
+
+        <span>Total</span>
+
+        <strong>
+          {{ panier.total() | currency:'MAD':'code':'1.0-0' }}
+        </strong>
+
+      </div>
+
+      <a routerLink="/techstore">
+        Modifier mon panier
+      </a>
+
+    </aside>
+
+  </div>
+
+  }
+
+</section>

@@ -1,0 +1,130 @@
+<section class="store">
+
+  <header class="store-header">
+    <span class="eyebrow">02 / TECHSTORE</span>
+
+    <h1>La technologie, <em>autrement.</em></h1>
+
+    <p>
+      Une sélection d'accessoires pour votre univers digital.
+    </p>
+  </header>
+
+  <div class="store-layout">
+
+    <section>
+
+      <div class="filters">
+
+        <input [(ngModel)]="query"
+               placeholder="Rechercher un produit..."
+               aria-label="Rechercher un produit" />
+
+        <select [(ngModel)]="categorie"
+                aria-label="Catégorie">
+
+          <option value="all">Toutes les catégories</option>
+          <option value="Audio">Audio</option>
+          <option value="Accessoires">Accessoires</option>
+          <option value="Connecté">Connecté</option>
+
+        </select>
+
+      </div>
+
+      <p class="results">
+        {{ produitsFiltres().length }} produit(s)
+      </p>
+
+      <div class="products">
+
+        @for (produit of produitsFiltres(); track produit.id) {
+
+        <app-produit-card [produit]="produit"
+                          (ajout)="ajouterAuPanier($event)" />
+
+        } @empty {
+
+        <p>Aucun produit trouvé.</p>
+
+        }
+
+      </div>
+
+    </section>
+
+    <aside class="basket">
+
+      <span class="eyebrow">VOTRE SÉLECTION</span>
+
+      <h2>Mon panier</h2>
+
+      <p>{{ panier.nombreArticles() }} article(s)</p>
+
+      @if (panier.lignes().length === 0) {
+
+      <div class="empty">
+        Votre panier est vide.
+      </div>
+
+      } @else {
+
+      @for (ligne of panier.lignes(); track ligne.produit.id) {
+
+      <div class="line">
+
+        <strong>{{ ligne.produit.nom }}</strong>
+
+        <p>
+          {{
+ ligne.produit.prix * ligne.quantite
+                 | currency:'MAD':'code':'1.0-0'
+          }}
+        </p>
+
+        <div class="quantity">
+
+          <button (click)="panier.diminuer(ligne.produit.id)">
+            −
+          </button>
+
+          <span>{{ ligne.quantite }}</span>
+
+          <button (click)="panier.ajouter(ligne.produit)">
+            +
+          </button>
+
+          <button class="remove"
+                  (click)="panier.supprimer(ligne.produit.id)">
+            Supprimer
+          </button>
+
+        </div>
+
+      </div>
+
+      }
+
+      <div class="total">
+        <span>Total</span>
+
+        <strong>
+          {{ panier.total() | currency:'MAD':'code':'1.0-0' }}
+        </strong>
+      </div>
+
+      <a routerLink="/commande" class="checkout">
+        Passer la commande ↗
+      </a>
+
+      <button class="clear" (click)="panier.vider()">
+        Vider le panier
+      </button>
+
+      }
+
+    </aside>
+
+  </div>
+
+</section>

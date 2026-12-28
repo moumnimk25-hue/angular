@@ -1,0 +1,42 @@
+<article class="product">
+
+  <div class="product-image">
+
+    <span class="category">
+      {{ produit().categorie }}
+    </span>
+
+    <div class="symbol">
+      {{ produit().image }}
+    </div>
+
+    @if (!produit().disponible) {
+    <span class="unavailable">Épuisé</span>
+    }
+
+  </div>
+
+  <div class="details">
+
+    <h3>{{ produit().nom }}</h3>
+
+    <p>{{ produit().description }}</p>
+
+    <div class="bottom">
+
+      <strong>
+        {{ produit().prix | currency:'MAD':'code':'1.0-0' }}
+      </strong>
+
+      <button (click)="ajouter()"
+              [disabled]="!produit().disponible">
+
+        {{ produit().disponible ? '+ Panier' : 'Indisponible' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</article>

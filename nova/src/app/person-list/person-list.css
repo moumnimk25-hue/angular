@@ -1,0 +1,60 @@
+.directory {
+  padding: 60px 6% 80px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8c796a;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+  h1 em {
+    color: #b76e50;
+  }
+
+.intro {
+  color: #777970;
+  margin-bottom: 40px;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.information {
+  margin-top: 45px;
+  padding: 35px;
+  background: #e7dfd0;
+  border-radius: 8px;
+}
+
+  .information span {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .information h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+  }
+
+  .information p {
+    color: #55594f;
+    line-height: 1.8;
+  }
+
+@media (max-width: 800px) {
+  .people {
+    grid-template-columns: 1fr;
+  }
+}

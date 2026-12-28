@@ -1,0 +1,41 @@
+<div class="form-card">
+
+  <span class="label">NOUVELLE TÂCHE</span>
+  <h2>Planifier une activité.</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <label for="title">Titre de la tâche</label>
+
+    <input id="title"
+           formControlName="title"
+           placeholder="Ex : Réviser Angular" />
+
+    @if (form.controls.title.touched &&
+    form.controls.title.invalid) {
+    <p class="error">
+      Le titre doit contenir au moins 3 caractères.
+    </p>
+    }
+
+    <label for="priority">Priorité</label>
+
+    <select id="priority" formControlName="priority">
+      <option value="low">Faible</option>
+      <option value="medium">Moyenne</option>
+      <option value="high">Haute</option>
+    </select>
+
+    <label for="dueDate">Date limite</label>
+
+    <input id="dueDate"
+           type="date"
+           formControlName="dueDate" />
+
+    <button type="submit" [disabled]="form.invalid">
+      + Ajouter la tâche
+    </button>
+
+  </form>
+
+</div>

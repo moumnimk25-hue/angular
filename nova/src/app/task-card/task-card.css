@@ -1,0 +1,90 @@
+.task {
+  background: #fffdf9;
+  border: 1px solid #dedbd3;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 15px;
+}
+
+  .task.done {
+    background: #eef1e9;
+  }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.priority {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.high {
+  background: #f3ded4;
+  color: #a54c36;
+}
+
+.medium {
+  background: #eee5d1;
+  color: #8a6c32;
+}
+
+.low {
+  background: #e0e9dc;
+  color: #486749;
+}
+
+.status {
+  font-size: 12px;
+  color: #777970;
+}
+
+h3 {
+  font-size: 16px;
+  margin-top: 24px;
+}
+
+.done h3 {
+  text-decoration: line-through;
+  color: #777970;
+}
+
+p {
+  color: #777970;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+button {
+  padding: 9px 13px;
+  border: 1px solid #dedbd3;
+  border-radius: 20px;
+  background: transparent;
+  color: #222520;
+  font-size: 12px;
+}
+
+.complete {
+  background: #343d32;
+  color: white;
+}
+
+.delete {
+  color: #b33e35;
+}
+
+input {
+  padding: 10px;
+  width: 100%;
+  margin: 15px 0;
+  border: 1px solid #dedbd3;
+}

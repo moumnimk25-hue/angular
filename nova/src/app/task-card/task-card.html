@@ -1,0 +1,71 @@
+<article class="task" [class.done]="task().completed">
+
+  <div class="top">
+
+    <span class="priority"
+          [class.high]="task().priority === 'high'"
+          [class.medium]="task().priority === 'medium'"
+          [class.low]="task().priority === 'low'">
+
+      @if (task().priority === 'high') {
+      Haute
+      } @else if (task().priority === 'medium') {
+      Moyenne
+      } @else {
+      Faible
+      }
+
+    </span>
+
+    @if (task().completed) {
+    <span class="status">Terminée ✓</span>
+    } @else {
+    <span class="status">À faire</span>
+    }
+
+  </div>
+
+  @if (editing()) {
+
+  <input [(ngModel)]="newTitle" />
+
+  <button (click)="saveTitle()"
+          [disabled]="newTitle().trim().length < 3">
+    Enregistrer
+  </button>
+
+  <button (click)="editing.set(false)">
+    Annuler
+  </button>
+
+  } @else {
+
+  <h3>{{ task().title | uppercase }}</h3>
+
+  }
+
+  @if (task().dueDate) {
+  <p>
+    Échéance : {{ task().dueDate | date:'dd/MM/yyyy' }}
+  </p>
+  } @else {
+  <p>Aucune date limite</p>
+  }
+
+  <div class="actions">
+
+    <button class="complete" (click)="markDone()">
+      {{ task().completed ? 'Rouvrir' : 'Terminer ✓' }}
+    </button>
+
+    <button (click)="startEdit()">
+      Modifier
+    </button>
+
+    <button class="delete" (click)="remove()">
+      Supprimer
+    </button>
+
+  </div>
+
+</article>

@@ -1,0 +1,60 @@
+.form-card {
+  background: #fffdf9;
+  border: 1px solid #dedbd3;
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b76e50;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dedbd3;
+  border-radius: 5px;
+  background: #faf8f3;
+  color: #222520;
+}
+
+  input:focus,
+  select:focus {
+    outline: 1px solid #b76e50;
+  }
+
+button {
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  background: #343d32;
+  color: white;
+}
+
+.error {
+  color: #b33e35;
+  font-size: 12px;
+  margin: 0;
+}

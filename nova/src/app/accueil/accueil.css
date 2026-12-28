@@ -1,0 +1,159 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 65px 6%;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #8c796a;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 25px 0;
+}
+
+  h1 em {
+    color: #b76e50;
+  }
+
+.hero p {
+  color: #777970;
+  line-height: 1.8;
+  max-width: 460px;
+  margin-bottom: 35px;
+}
+
+.primary {
+  display: inline-block;
+  background: #222520;
+  color: white;
+  padding: 17px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+.art {
+  position: relative;
+  background: #e7dfd0;
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: 180px 180px 12px 12px;
+}
+
+.circle {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #b76e50;
+  top: 55px;
+  left: 15%;
+}
+
+.arch {
+  position: absolute;
+  width: 45%;
+  height: 75%;
+  background: #343d32;
+  border-radius: 150px 150px 0 0;
+  bottom: 0;
+  right: 12%;
+}
+
+.art-label {
+  position: absolute;
+  top: 35px;
+  right: 15%;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.art > span {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #fff;
+  background: #343d32;
+  padding: 8px;
+}
+
+.modules {
+  padding: 45px 6% 80px;
+  border-top: 1px solid #dedbd3;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.module {
+  position: relative;
+  padding: 30px;
+  border: 1px solid #dedbd3;
+  background: #fffdf9;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #222520;
+  transition: 0.3s;
+}
+
+  .module:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #0000000c;
+  }
+
+.number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8c796a;
+}
+
+.symbol {
+  font-size: 45px;
+  color: #b76e50;
+  margin-top: 20px;
+}
+
+.module h3 {
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.module p {
+  color: #777970;
+  line-height: 1.6;
+}
+
+.arrow {
+  position: absolute;
+  top: 65px;
+  right: 25px;
+  font-size: 25px;
+}
+
+@media (max-width: 800px) {
+  .hero,
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+}
