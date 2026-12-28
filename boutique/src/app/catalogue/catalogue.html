@@ -1,0 +1,26 @@
+<header>
+
+  <h1>Catalogue</h1>
+
+  <p>
+    Panier : {{ panier.nombre() }} article(s) -
+    {{ panier.total() | currency:'MAD' }}
+  </p>
+
+  <button (click)="panier.vider()">
+    Vider le panier
+  </button>
+
+</header>
+
+<div class="catalogue">
+
+  @for (produit of produits(); track produit.id) {
+
+  <app-produit-card [produit]="produit"
+                    (ajoute)="ajouter($event)">
+  </app-produit-card>
+
+  }
+
+</div>
